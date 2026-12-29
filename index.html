@@ -1,351 +1,120 @@
-
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="ary-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TAOUFYQ SHOP</title>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
-
+<meta name="claude:search" content="A shop page in Moroccan Darija listing Robux prices in dirhams and Roblox item categories. Visitors switch between categories and read prices. Price list with cards.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{
---bg:#080b18;
---card:#11182b;
---purple:#965cff;
---blue:#31c8ff;
---white:#fff;
-}
-body{
-background:var(--bg);
-color:white;
-font-family:Tajawal,sans-serif;
-overflow-x:hidden;
-}
-body:before{
-content:"";
-position:fixed;inset:0;z-index:-1;
-background:
-radial-gradient(circle at 10% 10%,#753aff35,transparent 35%),
-radial-gradient(circle at 90% 70%,#00aaff25,transparent 35%);
-}
-a{text-decoration:none;color:inherit}
-header{
-position:sticky;top:0;z-index:10;
-background:#090d1bee;
-backdrop-filter:blur(15px);
-border-bottom:1px solid #ffffff15;
-}
-nav{
-max-width:1100px;margin:auto;padding:17px 20px;
-display:flex;justify-content:space-between;align-items:center;
-}
-.logo{
-font-family:Orbitron;font-size:19px;font-weight:900;
-direction:ltr;
-}
-.logo span{color:var(--purple)}
-nav a:last-child{color:#b99aff}
-.hero{
-text-align:center;padding:85px 18px 65px;
-}
-.hero .badge{
-display:inline-block;padding:8px 18px;
-background:#955cff20;border:1px solid #955cff70;
-border-radius:30px;color:#c6a9ff;
-margin-bottom:24px;
-}
-.hero h1{
-font-family:Orbitron;font-size:clamp(38px,8vw,75px);
-direction:ltr;
-text-shadow:0 0 30px #9155ff55;
-}
-.hero h1 span{color:var(--purple)}
-.hero p{color:#a6aec5;font-size:19px;margin-top:20px}
-.btn{
-border:0;border-radius:12px;padding:14px 24px;
-font-family:Tajawal;font-size:16px;font-weight:800;
-cursor:pointer;transition:.3s;display:inline-block;
-}
-.btn:hover{transform:translateY(-4px)}
-.primary{background:linear-gradient(100deg,#8955ff,#317cff);color:white}
-.secondary{background:#ffffff10;border:1px solid #ffffff25;color:white}
-.container{max-width:1050px;margin:auto;padding:35px 18px}
-.heading{text-align:center;margin-bottom:30px}
-.heading h2{font-size:30px;font-weight:900}
-.heading span{color:var(--purple)}
-.heading p{color:#929bb5;margin-top:8px}
-.categories{
-display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;
-}
-.cat{
-background:linear-gradient(145deg,#17203b,#101426);
-border:1px solid #ffffff15;border-radius:17px;
-padding:23px 12px;text-align:center;cursor:pointer;
-transition:.3s;
-}
-.cat:hover,.cat.active{
-border-color:var(--purple);
-transform:translateY(-5px);
-background:#29204a;
-}
-.cat .emoji{font-size:36px}
-.cat h3{margin-top:10px;font-size:18px}
-.shop{
-max-width:700px;margin:auto;padding:25px;
-background:linear-gradient(145deg,#151d35,#0d1223);
-border:1px solid #ffffff15;border-radius:22px;
-box-shadow:0 15px 50px #0005;
-}
-label{display:block;font-size:17px;font-weight:800;margin:18px 0 9px}
-select{
-width:100%;padding:15px;border-radius:12px;
-background:#090e1c;color:white;
-border:1px solid #ffffff25;
-font-family:Tajawal;font-size:16px;
-outline:none;
-}
-select:focus{border-color:var(--purple)}
-.price{
-background:#090e1c;border:1px solid #ffffff15;
-border-radius:15px;padding:22px;text-align:center;margin-top:20px;
-}
-.price small{color:#929bb5}
-.price h2{
-font-family:Orbitron;color:var(--blue);
-font-size:35px;margin-top:10px;direction:ltr;
-}
-.order{width:100%;margin-top:20px}
-.note{text-align:center;color:#8993ad;font-size:13px;margin-top:13px}
-.reviews{
-display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px;
-}
-.review{
-background:var(--card);padding:19px;border-radius:15px;
-border:1px solid #ffffff12;
-}
-.stars{color:#ffc94a;letter-spacing:3px}
-.review h3{color:#b99aff;margin:10px 0;font-family:Orbitron;font-size:14px;direction:ltr;text-align:right}
-.review p{color:#c6cbe0;font-size:16px}
-.why{
-display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;
-}
-.why div{
-text-align:center;background:var(--card);padding:22px;
-border-radius:15px;border:1px solid #ffffff12;
-}
-.why .emoji{font-size:30px}
-.why h3{margin:10px}
-.why p{color:#929bb5}
-.contact{
-text-align:center;padding:35px 15px;
-border-radius:20px;background:linear-gradient(120deg,#211440,#10253e);
-}
-.contact p{color:#b5bdd1;margin:12px 0 22px}
-footer{
-text-align:center;padding:30px 15px;
-color:#858da6;border-top:1px solid #ffffff12;
-}
-footer strong{color:white}
-@media(max-width:500px){
-.hero{padding-top:60px}
-.shop{padding:17px}
-}
+:root{--bg:#0b0d17;--card:#151929;--line:#272d47;--ink:#f4f6ff;--mut:#9aa3c7;--gold:#ffc83d}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse 90% 420px at 50% 0,#2a2070,transparent),var(--bg);color:var(--ink);font:16px/1.5 Fredoka,system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:20px 16px}
+h2{font-size:1.15rem;margin:28px 0 10px}p{color:var(--mut)}
+.hero{display:flex;flex-direction:column-reverse;align-items:center;text-align:center;position:relative;padding:12px 0}
+.hero h1{margin:14px 0 0;font-size:clamp(2rem,9vw,3.4rem);line-height:1.1;background:linear-gradient(90deg,#ffc83d,#ff7a59,#ffc83d);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+.hero p{margin:4px 0}
+.cube{position:absolute;width:22px;height:22px;border-radius:6px;background:var(--gold);left:8%;top:20%;animation:float 5s ease-in-out infinite}
+.cube+.cube{left:auto;right:8%;top:45%;background:#6c5cff!important}
+.guy{position:relative;width:90px;height:130px;animation:float 3s ease-in-out infinite}.guy i{position:absolute;border-radius:6px}
+.why{margin:18px 0;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:16px 0;overflow:hidden}
+.why h2{margin:0 16px 12px;text-align:center;font-size:1rem}
+.track{display:flex;width:max-content;animation:slide 16s linear infinite}.track div{display:flex}
+.track span{white-space:nowrap;margin-right:12px;padding:6px 16px;border-radius:30px;background:#0b0d17;color:var(--gold);font-weight:600}
+#f{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px 0}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+#f button{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:7px 16px}
+#f button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1a1300;font-weight:700}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+article,button.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:0;animation:pop .4s both;transition:transform .2s,border-color .2s}
+button.card{text-align:center}button.card:hover,article:hover{transform:translateY(-4px);border-color:var(--gold)}
+button.card h3{margin:6px 0 10px;font-size:1.15rem}button.card span{display:block}
+button.card span:last-child{background:#0b0d17;border-radius:10px;padding:6px;color:var(--gold);font-weight:700;font-size:1.2rem}
+button.card[aria-pressed=true]{border:2px solid var(--gold);background:#2b2446;box-shadow:0 0 24px rgba(255,200,61,.35)}
+.pic{font-size:40px}
+.rev b{display:flex;align-items:center;gap:10px;overflow-wrap:anywhere}.av{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff}.rev p{color:var(--ink);margin:12px 0 0}
+#bar{position:sticky;bottom:0;text-align:center;padding:14px 0;color:var(--mut);background:linear-gradient(transparent,var(--bg) 35%)}
+.btn{display:inline-block;color:#fff;text-decoration:none;border-radius:14px;padding:12px 20px;margin:0 6px 8px 0;font-weight:600}
+#bar a{background:#12875f;display:block;margin:0;font-size:1.1rem}
+@keyframes shine{to{background-position:200%}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes wave{50%{transform:rotate(-150deg)}}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.track{width:auto;justify-content:center}.track div{flex-direction:column;align-items:center}.track span{white-space:normal;margin:4px}.track div+div{display:none}}
 </style>
-</head>
-
-<body>
-
-<header>
-<nav>
-<div class="logo">TAOUFYQ <span>SHOP</span></div>
-<a href="#contact">تواصل معانا ↗</a>
-</nav>
-</header>
-
-<section class="hero">
-<div class="badge">✦ مرحبا بيك فالمتجر ديالنا ✦</div>
-<h1>TAOUFYQ <span>SHOP</span></h1>
-<p>كلشي اللي كتقلب عليه فـ Roblox فبلاصة وحدة 💎</p>
-<br><br>
-<a href="#shop" class="btn primary">بدا التسوق دابا ↓</a>
-</section>
-
-<section class="container">
-<div class="heading">
-<h2>شنو <span>بغيتي؟</span></h2>
-<p>اختار القسم اللي باغي تشري منو</p>
-</div>
-
-<div class="categories">
-<div class="cat" onclick="setCategory('Robux',this)">
-<div class="emoji">💎</div><h3>Robux</h3>
-</div>
-<div class="cat" onclick="setCategory('Brainrot Items',this)">
-<div class="emoji">🧠</div><h3>Brainrot Items</h3>
-</div>
-<div class="cat" onclick="setCategory('Game Passes',this)">
-<div class="emoji">🎮</div><h3>Game Passes</h3>
-</div>
-<div class="cat" onclick="setCategory('Upgrades',this)">
-<div class="emoji">⚡</div><h3>Upgrades</h3>
-</div>
-<div class="cat" onclick="setCategory('MM2',this)">
-<div class="emoji">🔪</div><h3>MM2</h3>
-</div>
-</div>
-</section>
-
-<section class="container" id="shop">
-<div class="heading">
-<h2>اختار <span>الطلب ديالك</span></h2>
-<p>حدد شنو بغيتي وشوف الثمن ديالو</p>
-</div>
-
-<div class="shop">
-
-<label>1. شنو بغيتي تشري؟</label>
-<select id="category" onchange="updateItems()">
-<option value="">اختار القسم</option>
-<option value="Robux">Robux</option>
-<option value="Brainrot Items">Brainrot Items</option>
-<option value="Game Passes">Game Passes</option>
-<option value="Upgrades">Upgrades</option>
-<option value="MM2">MM2</option>
-</select>
-
-<label>2. اختار الكمية أو الحاجة اللي بغيتي</label>
-<select id="item" onchange="updatePrice()">
-<option value="">اختار القسم اللول</option>
-</select>
-
-<div class="price">
-<small>الثمن ديال الاختيار ديالك</small>
-<h2 id="price">-- DH</h2>
-</div>
-
-<button class="btn primary order" onclick="confirmOrder()">
-أكد الطلب ديالك عبر WhatsApp ↗
-</button>
-
-<p class="note">غادي يتحل ليك واتساب برسالة فيها الطلب ديالك واجدة.</p>
-</div>
-</section>
-
-<section class="container" id="reviews">
-<div class="heading">
-<h2>آراء <span>الزبناء</span></h2>
-<p>شنو قالو الناس اللي تعاملوا معانا ⭐</p>
-</div>
-
-<div class="reviews" id="reviewList">
-<div class="review"><div class="stars">★★★★★</div><h3>rezix.cs</h3><p>Ahsen ta3amol 3end khouya taoufyq</p></div>
-<div class="review"><div class="stars">★★★★★</div><h3>hamza988604</h3><p>ti9a</p></div>
-<div class="review"><div class="stars">★★★★★</div><h3>owl_nene</h3><p>ti9a</p></div>
-<div class="review"><div class="stars">★★★★★</div><h3>_chnowa9e3</h3><p>3ala hasabi naddddi</p></div>
-<div class="review"><div class="stars">★★★★★</div><h3>vnx_amir_</h3><p>ti9a o misda9iya</p></div>
-<div class="review"><div class="stars">★★★★★</div><h3>stoneswort</h3><p>ti9aa wlah 3mrni nbedlo</p></div>
-<div class="review"><div class="stars">★★★★★</div><h3>nail.7732169</h3><p>ahsen wahd wlah hta ti9a a drari</p></div>
-<div class="review"><div class="stars">★★★★★</div><h3>TAOUFYQ SHOP</h3><p>Ti9a katbda b lkalma o katbqa b lfi3l ❤️</p></div>
-</div>
-</section>
-
-<section class="container">
-<div class="heading"><h2>علاش <span>تختارنا؟</span></h2></div>
-<div class="why">
-<div><div class="emoji">🤝</div><h3>الثقة</h3><p>المصداقية فالتعامل هي الأساس.</p></div>
-<div><div class="emoji">💰</div><h3>الثمن واضح</h3><p>كتعرف الثمن قبل ما تأكد الطلب.</p></div>
-<div><div class="emoji">⚡</div><h3>السرعة</h3><p>كنجاوبوك بسرعة فالواتساب ولا إنستغرام.</p></div>
-</div>
-</section>
-
-<section class="container" id="contact">
-<div class="contact">
-<h2>بغيتي تسولنا؟</h2>
-<p>تواصل معانا مباشرة عبر واتساب أو إنستغرام</p>
-<a class="btn primary" href="https://wa.me/212706778816" target="_blank">WhatsApp ↗</a>
-<a class="btn secondary" href="https://www.instagram.com/taoufyq.shop/" target="_blank">Instagram ↗</a>
-</div>
-</section>
-
-<footer>
-<strong>TAOUFYQ SHOP</strong>
-<p>جميع الحقوق محفوظة © 2026</p>
-<p style="font-size:12px;margin-top:10px">متجر مستقل غير تابع لشركة Roblox Corporation.</p>
-</footer>
-
+<style>
+body{color:#14213d;background:#8fd8ff;--card:#fff}
+p{color:#14213d}h2{color:#14213d}
+/* sky, clouds */
+.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.sky b{position:absolute;width:120px;height:34px;background:#fff;border-radius:8px;left:-160px;opacity:.9;animation:drift 30s linear infinite}
+.sky b::before{content:"";position:absolute;left:24px;top:-22px;width:56px;height:24px;background:#fff;border-radius:8px 8px 0 0}
+@keyframes drift{to{transform:translateX(calc(100vw + 320px))}}
+/* hero with studded grass */
+.hero{border:4px solid #14213d;border-radius:14px;box-shadow:0 8px 0 #14213d;background:#8fd8ff;padding:16px 8px 46px;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38px;background:radial-gradient(circle,#7ee06a 8px,#3fae3b 10px,transparent 11px) 0 0/30px 30px,#4cc444;border-top:4px solid #14213d}
+.hero h1{background:none;color:#fff;-webkit-text-stroke:7px #14213d;paint-order:stroke fill;font-weight:700;animation:bob 2s ease-in-out infinite}
+.hero p{color:#14213d;font-weight:600}
+.cube,.cube+.cube{width:34px;height:34px;border:3px solid #14213d;background:#ffd23f!important;animation:spin 4s linear infinite}
+.cube+.cube{background:#ff4d5e!important}
+.guy{z-index:1;animation:hop 1s ease-in-out infinite}.guy i{border:3px solid #14213d}
+.coin{position:fixed;top:-40px;width:26px;height:26px;border-radius:7px;background:#ffd23f;border:3px solid #14213d;pointer-events:none;z-index:-1;animation:fall 7s linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@keyframes spin{50%{transform:translateY(-16px) rotate(180deg)}to{transform:rotate(360deg)}}
+@keyframes hop{50%{transform:translateY(-22px)}}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-2deg)}}
+/* blocks */
+.why,article,button.card{background:#fff;color:#14213d;border:4px solid #14213d;border-radius:12px;box-shadow:0 7px 0 #14213d}
+.why{background:#ffd23f}.track span{background:#14213d;color:#fff}
+#f button{background:#fff;color:#14213d;border:3px solid #14213d;border-radius:8px;box-shadow:0 4px 0 #14213d;font-weight:700}
+#f button[aria-pressed=true]{background:#1f8bff;border-color:#14213d;color:#fff;transform:translateY(3px);box-shadow:0 1px 0 #14213d}
+button.card{animation:pop .5s cubic-bezier(.3,1.7,.5,1) both}
+button.card:hover,article:hover{border-color:#14213d;transform:translateY(-6px) rotate(-2deg)}
+.pic{display:block;animation:hop 1.6s ease-in-out infinite}
+button.card span:last-child{background:#2bb24c;color:#fff;border:3px solid #14213d;border-radius:8px}
+button.card[aria-pressed=true]{background:#ffe680;border:4px solid #ff4d5e;box-shadow:0 7px 0 #b3202f;animation:shake .5s}
+@keyframes shake{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.rev p{color:#14213d}
+#bar{background:none;color:#14213d;font-weight:700}
+#bar a{background:#2bb24c;border:4px solid #14213d;border-radius:12px;box-shadow:0 6px 0 #14213d;animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.03)}}
+.btn{border:3px solid #14213d;box-shadow:0 5px 0 #14213d}
+.hero{padding-top:40px}.cube,.cube+.cube{top:12%}
+#bar:not(:has(a)):not(:empty){position:static;background:#fff;border:3px solid #14213d;border-radius:10px;padding:8px;bottom:6px;margin-top:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.coin{display:none}}
+.cube,.hero h1,.pic,#bar a{animation:none}
+.cube{display:none}
+</style>
+</head><body><main>
+<div class="hero"><div><h1>🛒 TAOUFYQ SHOP</h1>
+<p>Brainrot · Items · Game Passes · Upgrades · MM2 · Robux</p>
+</div><span class="cube" style="right:130px;top:12px"></span><span class="cube" style="left:55%;bottom:8px;background:#ff5d73;animation-delay:-2s"></span><div class="guy" aria-hidden="true">
+<i style="left:25px;top:0;width:40px;height:36px;background:#ffd23f"></i>
+<i style="left:34px;top:12px;width:6px;height:8px;background:#1b1838"></i><i style="left:50px;top:12px;width:6px;height:8px;background:#1b1838"></i>
+<i style="left:20px;top:40px;width:50px;height:48px;background:#ff5d73"></i>
+<i style="left:2px;top:40px;width:15px;height:44px;background:#ffd23f"></i>
+<i style="left:73px;top:40px;width:15px;height:44px;background:#ffd23f;transform-origin:50% 6px;animation:wave 1.4s ease-in-out infinite"></i>
+<i style="left:21px;top:91px;width:22px;height:38px;background:#2ec4b6"></i><i style="left:47px;top:91px;width:22px;height:38px;background:#2ec4b6"></i></div></div>
+<div class="why"><h2>3LACH AHSEN IKHTIYAR GHADI TDIR HOWA TSHOPI 3ND TAOUFYQ SHOP?</h2><div class="track"><div><span>1- TI9A</span><span>2- TAMAN WAD7 9BEL MA TKHALES</span><span>3- KANJAWBOK B SOR3A F INSTAGRAM WLA WHATSAPP</span></div><div aria-hidden="true"><span>1- TI9A</span><span>2- TAMAN WAD7 9BEL MA TKHALES</span><span>3- KANJAWBOK B SOR3A F INSTAGRAM WLA WHATSAPP</span></div></div></div>
+<div id="f"></div><div id="list"></div><div id="bar" aria-live="polite"></div>
+<h2>Twasel m3ana</h2>
+<p><a class="btn" style="background:#0b6b4f" href="https://wa.me/212706778816" target="_blank" rel="noopener">WhatsApp: 0706778816</a>
+<a class="btn" style="background:#b02a6b" href="https://www.instagram.com/taoufyq.shop" target="_blank" rel="noopener">Instagram: @taoufyq.shop</a></p>
+<h2>Kifach tchri?</h2>
+<p>Khtar chno bghiti o sift lina message.</p>
+</main>
 <script>
-const prices={
-"80 Robux":18,
-"160 Robux":35,
-"200 Robux":45,
-"500 Robux":70,
-"1000 Robux":130,
-"2000 Robux":250,
-"5250 Robux":590,
-"11K Robux":1330
-};
-
-const category=document.getElementById("category");
-const item=document.getElementById("item");
-const price=document.getElementById("price");
-
-function setCategory(name,element){
-category.value=name;
-document.querySelectorAll(".cat").forEach(c=>c.classList.remove("active"));
-element.classList.add("active");
-updateItems();
-document.getElementById("shop").scrollIntoView({behavior:"smooth"});
-}
-
-function updateItems(){
-item.innerHTML='<option value="">اختار شنو بغيتي</option>';
-price.textContent="-- DH";
-
-if(category.value==="Robux"){
-Object.keys(prices).forEach(x=>{
-let o=document.createElement("option");
-o.value=x;o.textContent=x;
-item.appendChild(o);
-});
-}else if(category.value){
-let o=document.createElement("option");
-o.value=category.value;
-o.textContent="بغيت نشوف الاختيارات المتوفرة";
-item.appendChild(o);
-}
-}
-
-function updatePrice(){
-let choice=item.value;
-if(prices[choice]){
-price.textContent=prices[choice]+" DH";
-}else if(choice){
-price.textContent="تأكيد الثمن";
-}else{
-price.textContent="-- DH";
-}
-}
-
-function confirmOrder(){
-if(!category.value||!item.value){
-alert("عافاك اختار القسم والطلب ديالك اللول!");
-return;
-}
-
-let amount=prices[item.value] ? prices[item.value]+" DH":"خاصنا نأكدوا ليك الثمن";
-
-let message=
-"سلام TAOUFYQ SHOP 👋\n\n"+
-"بغيت نطلب من عندكم:\n"+
-"📦 القسم: "+category.value+"\n"+
-"🎮 الاختيار: "+item.value+"\n"+
-"💰 الثمن: "+amount+"\n\n"+
-"عافاكم تواصلوا معايا باش نكمل الطلب ديالي.";
-
-window.open("https://wa.me/212706778816?text="+encodeURIComponent(message),"_blank");
-}
-</script>
-
-</body>
-</html>
+const R=[["80",18],["160",35],["200",45],["500",70],["1000",130],["2000",250],["5250",590],["11K",1330]];
+const C=["Robux","Brainrot","Items","Game Passes","Upgrades","MM2","Ara2 clients"];
+// Ara2 s7a7 dyal clients: ["smiya","comment"]
+const A=[["rezix.cs", "Ahsen ta3amol 3end khouya taoufyq"], ["hamza988604", "ti9a"], ["owl_nene", "ti9a"], ["_chnowa9e3", "3ala hasabi naddddi"], ["vnx_amir_", "ti9a o misda9iya"], ["stoneswort", "ti9aa wlah 3mrni nbedlo"], ["nail.7732169", "ahsen wahd wlah hta ti9a a drari"]];
+const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+let pick=null;
+function order(text,label){bar.innerHTML=`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/212706778816?text=${encodeURIComponent(text)}">${label}</a>`}
+function choose(i){pick=i;[...list.children].forEach((e,j)=>e.setAttribute("aria-pressed",j===i));const [n,p]=R[i];order(`Salam TAOUFYQ SHOP, bghit nchri ${n} Robux b ${p} DH.`,`Confirmer: ${n} Robux (${p} DH)`)}
+function show(cat){
+pick=null;f.innerHTML="";C.forEach(c=>{const b=document.createElement("button");b.textContent=c;b.setAttribute("aria-pressed",c===cat);b.onclick=()=>show(c);f.append(b)});
+if(cat==="Robux"){list.innerHTML=R.map(([n,p])=>`<button class="card" aria-pressed="false"><span class="pic">💰</span><h3>${n} Robux</h3><span>${p} DH</span></button>`).join("");[...list.children].forEach((e,i)=>e.onclick=()=>choose(i));bar.textContent="Khtar chhal mn Robux bghiti"}
+else if(cat==="Ara2 clients"){bar.textContent="";list.innerHTML=A.length?A.map(([n,c],i)=>`<article class="rev" style="animation-delay:${i*.08}s"><b><span class="av" style="background:hsl(${i*53} 65% 42%)">${esc(n.replace("_","")[0].toUpperCase())}</span>${esc(n)}</b><p>“${esc(c)}”</p></article>`).join(""):"<article><p>Mazal ma kayn ta comment.</p></article>"}
+else{list.innerHTML=`<article><h3>${cat}</h3><p>Sifet lina message bach t3ref chno kayn o taman.</p></article>`;order(`Salam TAOUFYQ SHOP, bghit n3ref chno kayn f ${cat}.`,"Swlna f WhatsApp")}}
+show("Robux");
+</script></body></html>
