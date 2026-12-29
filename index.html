@@ -1,738 +1,350 @@
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TAOUFYQ SHOP | Roblox Store</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<title>TAOUFYQ SHOP</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
 
 <style>
-:root {
- --bg:#080914;
- --card:#111426;
- --purple:#8b5cf6;
- --blue:#38bdf8;
- --white:#fff;
- --muted:#9298b4;
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#080b18;
+--card:#11182b;
+--purple:#965cff;
+--blue:#31c8ff;
+--white:#fff;
 }
-
-* {margin:0;padding:0;box-sizing:border-box}
-
-html {scroll-behavior:smooth}
-
-body {
- background:var(--bg);
- color:white;
- font-family:'Tajawal',sans-serif;
- overflow-x:hidden;
+body{
+background:var(--bg);
+color:white;
+font-family:Tajawal,sans-serif;
+overflow-x:hidden;
 }
-
-body:before {
- content:"";
- position:fixed;
- inset:0;
- background:
- radial-gradient(circle at 15% 15%,#6525b52b,transparent 35%),
- radial-gradient(circle at 85% 65%,#0879c52b,transparent 35%);
- pointer-events:none;
- z-index:-1;
+body:before{
+content:"";
+position:fixed;inset:0;z-index:-1;
+background:
+radial-gradient(circle at 10% 10%,#753aff35,transparent 35%),
+radial-gradient(circle at 90% 70%,#00aaff25,transparent 35%);
 }
-
-a {text-decoration:none;color:inherit}
-
-.intro {
- position:fixed;
- inset:0;
- z-index:999;
- background:#080914;
- display:flex;
- align-items:center;
- justify-content:center;
- text-align:center;
- padding:20px;
- animation:introOut 1s ease 4.5s forwards;
+a{text-decoration:none;color:inherit}
+header{
+position:sticky;top:0;z-index:10;
+background:#090d1bee;
+backdrop-filter:blur(15px);
+border-bottom:1px solid #ffffff15;
 }
-
-.intro-content {
- animation:zoomIn 1s ease;
+nav{
+max-width:1100px;margin:auto;padding:17px 20px;
+display:flex;justify-content:space-between;align-items:center;
 }
-
-.intro h1 {
- font-family:Orbitron;
- font-size:clamp(25px,6vw,55px);
- color:white;
- text-shadow:0 0 25px var(--purple);
+.logo{
+font-family:Orbitron;font-size:19px;font-weight:900;
+direction:ltr;
 }
-
-.intro h1 span {color:var(--blue)}
-
-.intro p {
- color:#a8a5bd;
- margin-top:20px;
- font-size:18px;
+.logo span{color:var(--purple)}
+nav a:last-child{color:#b99aff}
+.hero{
+text-align:center;padding:85px 18px 65px;
 }
-
-.intro-line {
- width:180px;
- height:3px;
- margin:25px auto;
- background:linear-gradient(90deg,var(--purple),var(--blue));
- animation:loading 3.5s ease forwards;
- transform-origin:left;
+.hero .badge{
+display:inline-block;padding:8px 18px;
+background:#955cff20;border:1px solid #955cff70;
+border-radius:30px;color:#c6a9ff;
+margin-bottom:24px;
 }
-
-@keyframes loading {
- from {transform:scaleX(0)}
- to {transform:scaleX(1)}
+.hero h1{
+font-family:Orbitron;font-size:clamp(38px,8vw,75px);
+direction:ltr;
+text-shadow:0 0 30px #9155ff55;
 }
-
-@keyframes zoomIn {
- from {opacity:0;transform:scale(.7)}
- to {opacity:1;transform:scale(1)}
+.hero h1 span{color:var(--purple)}
+.hero p{color:#a6aec5;font-size:19px;margin-top:20px}
+.btn{
+border:0;border-radius:12px;padding:14px 24px;
+font-family:Tajawal;font-size:16px;font-weight:800;
+cursor:pointer;transition:.3s;display:inline-block;
 }
-
-@keyframes introOut {
- to {opacity:0;visibility:hidden;pointer-events:none}
+.btn:hover{transform:translateY(-4px)}
+.primary{background:linear-gradient(100deg,#8955ff,#317cff);color:white}
+.secondary{background:#ffffff10;border:1px solid #ffffff25;color:white}
+.container{max-width:1050px;margin:auto;padding:35px 18px}
+.heading{text-align:center;margin-bottom:30px}
+.heading h2{font-size:30px;font-weight:900}
+.heading span{color:var(--purple)}
+.heading p{color:#929bb5;margin-top:8px}
+.categories{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;
 }
-
-header {
- position:sticky;
- top:0;
- z-index:50;
- background:#080914eF;
- backdrop-filter:blur(15px);
- border-bottom:1px solid #ffffff12;
+.cat{
+background:linear-gradient(145deg,#17203b,#101426);
+border:1px solid #ffffff15;border-radius:17px;
+padding:23px 12px;text-align:center;cursor:pointer;
+transition:.3s;
 }
-
-.nav {
- max-width:1150px;
- margin:auto;
- padding:17px 22px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:15px;
+.cat:hover,.cat.active{
+border-color:var(--purple);
+transform:translateY(-5px);
+background:#29204a;
 }
-
-.logo {
- font-family:Orbitron;
- font-size:19px;
- font-weight:900;
- color:white;
+.cat .emoji{font-size:36px}
+.cat h3{margin-top:10px;font-size:18px}
+.shop{
+max-width:700px;margin:auto;padding:25px;
+background:linear-gradient(145deg,#151d35,#0d1223);
+border:1px solid #ffffff15;border-radius:22px;
+box-shadow:0 15px 50px #0005;
 }
-
-.logo span {color:var(--purple)}
-
-.nav-links {
- display:flex;
- gap:23px;
- font-size:15px;
- color:#c4c7da;
+label{display:block;font-size:17px;font-weight:800;margin:18px 0 9px}
+select{
+width:100%;padding:15px;border-radius:12px;
+background:#090e1c;color:white;
+border:1px solid #ffffff25;
+font-family:Tajawal;font-size:16px;
+outline:none;
 }
-
-.nav-links a:hover {color:var(--blue)}
-
-.hero {
- max-width:1100px;
- margin:auto;
- padding:100px 20px 75px;
- text-align:center;
+select:focus{border-color:var(--purple)}
+.price{
+background:#090e1c;border:1px solid #ffffff15;
+border-radius:15px;padding:22px;text-align:center;margin-top:20px;
 }
-
-.tag {
- display:inline-block;
- padding:8px 17px;
- border:1px solid #8b5cf655;
- border-radius:30px;
- color:#c4a7ff;
- background:#8b5cf615;
- margin-bottom:25px;
+.price small{color:#929bb5}
+.price h2{
+font-family:Orbitron;color:var(--blue);
+font-size:35px;margin-top:10px;direction:ltr;
 }
-
-.hero h1 {
- font-family:Orbitron;
- font-size:clamp(35px,7vw,75px);
- font-weight:900;
- line-height:1.2;
+.order{width:100%;margin-top:20px}
+.note{text-align:center;color:#8993ad;font-size:13px;margin-top:13px}
+.reviews{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px;
 }
-
-.hero h1 span {
- background:linear-gradient(90deg,#a78bfa,#38bdf8);
- -webkit-background-clip:text;
- color:transparent;
+.review{
+background:var(--card);padding:19px;border-radius:15px;
+border:1px solid #ffffff12;
 }
-
-.hero p {
- color:var(--muted);
- font-size:19px;
- margin:22px auto;
+.stars{color:#ffc94a;letter-spacing:3px}
+.review h3{color:#b99aff;margin:10px 0;font-family:Orbitron;font-size:14px;direction:ltr;text-align:right}
+.review p{color:#c6cbe0;font-size:16px}
+.why{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;
 }
-
-.hero-buttons {
- display:flex;
- justify-content:center;
- gap:12px;
- flex-wrap:wrap;
- margin-top:30px;
+.why div{
+text-align:center;background:var(--card);padding:22px;
+border-radius:15px;border:1px solid #ffffff12;
 }
-
-.btn {
- display:inline-block;
- border:0;
- padding:14px 25px;
- border-radius:12px;
- font-family:inherit;
- font-size:16px;
- font-weight:800;
- cursor:pointer;
- transition:.3s;
+.why .emoji{font-size:30px}
+.why h3{margin:10px}
+.why p{color:#929bb5}
+.contact{
+text-align:center;padding:35px 15px;
+border-radius:20px;background:linear-gradient(120deg,#211440,#10253e);
 }
-
-.btn:hover {transform:translateY(-4px)}
-
-.primary {
- background:linear-gradient(100deg,var(--purple),#5475ff);
- color:white;
- box-shadow:0 8px 30px #7046ff40;
+.contact p{color:#b5bdd1;margin:12px 0 22px}
+footer{
+text-align:center;padding:30px 15px;
+color:#858da6;border-top:1px solid #ffffff12;
 }
-
-.secondary {
- border:1px solid #ffffff25;
- background:#ffffff09;
- color:white;
-}
-
-.section {
- max-width:1100px;
- margin:auto;
- padding:55px 20px;
-}
-
-.section-title {
- text-align:center;
- margin-bottom:35px;
-}
-
-.section-title h2 {
- font-family:Orbitron;
- font-size:clamp(23px,4vw,35px);
-}
-
-.section-title h2 span {color:var(--purple)}
-
-.section-title p {
- color:var(--muted);
- margin-top:12px;
-}
-
-.products {
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
- gap:18px;
-}
-
-.product {
- background:linear-gradient(145deg,#171b32,#101323);
- border:1px solid #ffffff12;
- border-radius:18px;
- padding:23px;
- transition:.3s;
- cursor:pointer;
- position:relative;
- overflow:hidden;
-}
-
-.product:hover {
- transform:translateY(-7px);
- border-color:#8b5cf6;
- box-shadow:0 12px 35px #8b5cf620;
-}
-
-.product .emoji {font-size:37px;margin-bottom:15px}
-
-.product h3 {font-size:21px}
-
-.product p {
- color:var(--muted);
- margin-top:8px;
- font-size:14px;
-}
-
-.product.selected {
- border:1px solid var(--blue);
- background:#17213a;
-}
-
-.product.selected:after {
- content:"✓";
- position:absolute;
- top:15px;
- right:17px;
- color:#38bdf8;
- font-size:22px;
-}
-
-.shop-box {
- max-width:750px;
- margin:auto;
- padding:28px;
- background:#111426;
- border:1px solid #ffffff15;
- border-radius:20px;
-}
-
-.form-label {
- display:block;
- margin:20px 0 10px;
- font-weight:800;
- font-size:16px;
-}
-
-select {
- width:100%;
- padding:15px;
- background:#080914;
- color:white;
- border:1px solid #ffffff25;
- border-radius:10px;
- font-family:inherit;
- font-size:16px;
- outline:none;
-}
-
-select:focus {border-color:var(--purple)}
-
-.price-display {
- margin-top:22px;
- background:#080914;
- padding:23px;
- border-radius:13px;
- text-align:center;
- border:1px solid #ffffff12;
-}
-
-.price-display small {color:var(--muted)}
-
-.price-display h2 {
- color:#38bdf8;
- font-family:Orbitron;
- font-size:34px;
- margin-top:8px;
-}
-
-.order-btn {
- width:100%;
- margin-top:20px;
-}
-
-.reviews {
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
- gap:15px;
-}
-
-.review {
- background:#111426;
- border:1px solid #ffffff12;
- border-radius:15px;
- padding:20px;
- transition:.3s;
-}
-
-.review:hover {border-color:#8b5cf6}
-
-.review .stars {color:#fbbf24;letter-spacing:3px}
-
-.review h3 {
- margin:12px 0 7px;
- color:#c4a7ff;
- font-family:Orbitron;
- font-size:14px;
-}
-
-.review p {color:#c1c4d7;font-size:16px}
-
-.admin-review {
- border-color:#38bdf855;
-}
-
-.trust {
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
- gap:15px;
-}
-
-.trust-card {
- background:#111426;
- padding:23px;
- border-radius:15px;
- border:1px solid #ffffff12;
- text-align:center;
-}
-
-.trust-card .emoji {font-size:30px}
-
-.trust-card h3 {margin:12px 0;color:white}
-
-.trust-card p {color:var(--muted)}
-
-.contact {
- text-align:center;
- background:linear-gradient(130deg,#221546,#10233d);
- border:1px solid #ffffff15;
- padding:40px 20px;
- border-radius:22px;
-}
-
-.contact h2 {
- font-family:Orbitron;
- margin-bottom:15px;
-}
-
-.contact p {color:#c2c5d8;margin-bottom:25px}
-
-footer {
- text-align:center;
- padding:35px 15px;
- border-top:1px solid #ffffff12;
- color:#858ba5;
-}
-
-footer strong {color:white}
-
-@media(max-width:650px) {
- .nav {flex-direction:column}
- .nav-links {gap:16px;font-size:13px}
- .hero {padding-top:75px}
- .shop-box {padding:19px}
+footer strong{color:white}
+@media(max-width:500px){
+.hero{padding-top:60px}
+.shop{padding:17px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- INTRO ANIMATION -->
-<div class="intro">
- <div class="intro-content">
-  <h1>3LACH AHSEN<br><span>IKHTIYAR?</span></h1>
-  <p>GHADI T3RAF 3LACH TAOUFYQ SHOP</p>
-  <div class="intro-line"></div>
-  <p>WELCOME TO TAOUFYQ SHOP</p>
- </div>
-</div>
-
 <header>
- <nav class="nav">
-  <a class="logo" href="#">TAOUFYQ <span>SHOP</span></a>
-  <div class="nav-links">
-   <a href="#home">Home</a>
-   <a href="#categories">Shop</a>
-   <a href="#reviews">Reviews</a>
-   <a href="#contact">Contact</a>
-  </div>
- </nav>
+<nav>
+<div class="logo">TAOUFYQ <span>SHOP</span></div>
+<a href="#contact">تواصل معانا ↗</a>
+</nav>
 </header>
 
-<main>
-
-<section class="hero" id="home">
- <div class="tag">✦ YOUR ROBLOX SHOP ✦</div>
- <h1>TAOUFYQ<br><span>SHOP</span></h1>
- <p>YOUR FAVORITE ROBLOX ITEMS IN ONE PLACE.</p>
-
- <div class="hero-buttons">
-  <a href="#categories" class="btn primary">EXPLORE SHOP</a>
-  <a href="https://www.instagram.com/taoufyq.shop/" target="_blank" class="btn secondary">INSTAGRAM ↗</a>
- </div>
+<section class="hero">
+<div class="badge">✦ مرحبا بيك فالمتجر ديالنا ✦</div>
+<h1>TAOUFYQ <span>SHOP</span></h1>
+<p>كلشي اللي كتقلب عليه فـ Roblox فبلاصة وحدة 💎</p>
+<br><br>
+<a href="#shop" class="btn primary">بدا التسوق دابا ↓</a>
 </section>
 
-<section class="section" id="categories">
- <div class="section-title">
-  <h2>OUR <span>CATEGORIES</span></h2>
-  <p>Choose what you are looking for.</p>
- </div>
+<section class="container">
+<div class="heading">
+<h2>شنو <span>بغيتي؟</span></h2>
+<p>اختار القسم اللي باغي تشري منو</p>
+</div>
 
- <div class="products">
-
-  <div class="product" onclick="chooseCategory('Brainrot Items',this)">
-   <div class="emoji">🧠</div>
-   <h3>Brainrot Items</h3>
-   <p>Choose your favorite Brainrot items.</p>
-  </div>
-
-  <div class="product" onclick="chooseCategory('Game Passes',this)">
-   <div class="emoji">🎮</div>
-   <h3>Game Passes</h3>
-   <p>Discover available game passes.</p>
-  </div>
-
-  <div class="product" onclick="chooseCategory('Upgrades',this)">
-   <div class="emoji">⚡</div>
-   <h3>Upgrades</h3>
-   <p>Upgrade your gaming experience.</p>
-  </div>
-
-  <div class="product" onclick="chooseCategory('MM2',this)">
-   <div class="emoji">🔪</div>
-   <h3>MM2</h3>
-   <p>MM2 items and collectibles.</p>
-  </div>
-
-  <div class="product" onclick="chooseCategory('Robux',this)">
-   <div class="emoji">💎</div>
-   <h3>Robux</h3>
-   <p>Choose your desired Robux amount.</p>
-  </div>
-
- </div>
+<div class="categories">
+<div class="cat" onclick="setCategory('Robux',this)">
+<div class="emoji">💎</div><h3>Robux</h3>
+</div>
+<div class="cat" onclick="setCategory('Brainrot Items',this)">
+<div class="emoji">🧠</div><h3>Brainrot Items</h3>
+</div>
+<div class="cat" onclick="setCategory('Game Passes',this)">
+<div class="emoji">🎮</div><h3>Game Passes</h3>
+</div>
+<div class="cat" onclick="setCategory('Upgrades',this)">
+<div class="emoji">⚡</div><h3>Upgrades</h3>
+</div>
+<div class="cat" onclick="setCategory('MM2',this)">
+<div class="emoji">🔪</div><h3>MM2</h3>
+</div>
+</div>
 </section>
 
-<section class="section" id="order">
- <div class="section-title">
-  <h2>MAKE YOUR <span>CHOICE</span></h2>
-  <p>Select your order and contact us directly.</p>
- </div>
+<section class="container" id="shop">
+<div class="heading">
+<h2>اختار <span>الطلب ديالك</span></h2>
+<p>حدد شنو بغيتي وشوف الثمن ديالو</p>
+</div>
 
- <div class="shop-box">
+<div class="shop">
 
-  <label class="form-label">1. What do you want?</label>
-  <select id="category" onchange="updateOrder()">
-   <option value="">Choose a category</option>
-   <option>Robux</option>
-   <option>Brainrot Items</option>
-   <option>Game Passes</option>
-   <option>Upgrades</option>
-   <option>MM2</option>
-  </select>
+<label>1. شنو بغيتي تشري؟</label>
+<select id="category" onchange="updateItems()">
+<option value="">اختار القسم</option>
+<option value="Robux">Robux</option>
+<option value="Brainrot Items">Brainrot Items</option>
+<option value="Game Passes">Game Passes</option>
+<option value="Upgrades">Upgrades</option>
+<option value="MM2">MM2</option>
+</select>
 
-  <label class="form-label">2. Choose your quantity / item</label>
-  <select id="item" onchange="updateOrder()">
-   <option value="">Choose a category first</option>
-  </select>
+<label>2. اختار الكمية أو الحاجة اللي بغيتي</label>
+<select id="item" onchange="updatePrice()">
+<option value="">اختار القسم اللول</option>
+</select>
 
-  <div class="price-display">
-   <small>YOUR SELECTED PRICE</small>
-   <h2 id="price">-- DH</h2>
-  </div>
+<div class="price">
+<small>الثمن ديال الاختيار ديالك</small>
+<h2 id="price">-- DH</h2>
+</div>
 
-  <button class="btn primary order-btn" onclick="sendOrder()">
-   CONFIRM ORDER ↗
-  </button>
+<button class="btn primary order" onclick="confirmOrder()">
+أكد الطلب ديالك عبر WhatsApp ↗
+</button>
 
-  <p style="text-align:center;color:#9298b4;margin-top:14px;font-size:13px">
-   You will be redirected to WhatsApp with your ready message.
-  </p>
-
- </div>
+<p class="note">غادي يتحل ليك واتساب برسالة فيها الطلب ديالك واجدة.</p>
+</div>
 </section>
 
-<section class="section" id="reviews">
- <div class="section-title">
-  <h2>CLIENT <span>REVIEWS</span></h2>
-  <p>What people say about TAOUFYQ SHOP.</p>
- </div>
+<section class="container" id="reviews">
+<div class="heading">
+<h2>آراء <span>الزبناء</span></h2>
+<p>شنو قالو الناس اللي تعاملوا معانا ⭐</p>
+</div>
 
- <div class="reviews">
-
-  <div class="review">
-   <div class="stars">★★★★★</div>
-   <h3>rezix.cs</h3>
-   <p>Ahsen ta3amol 3end khouya taoufyq</p>
-  </div>
-
-  <div class="review">
-   <div class="stars">★★★★★</div>
-   <h3>hamza988604</h3>
-   <p>Ti9a</p>
-  </div>
-
-  <div class="review">
-   <div class="stars">★★★★★</div>
-   <h3>owl_nene</h3>
-   <p>Ti9a</p>
-  </div>
-
-  <div class="review">
-   <div class="stars">★★★★★</div>
-   <h3>_chnowa9e3</h3>
-   <p>3ala hasabi naddddi</p>
-  </div>
-
-  <div class="review">
-   <div class="stars">★★★★★</div>
-   <h3>vnx_amir_</h3>
-   <p>Ti9a o misda9iya</p>
-  </div>
-
-  <div class="review">
-   <div class="stars">★★★★★</div>
-   <h3>stoneswort</h3>
-   <p>Ti9aa wlah 3mrni nbedlo</p>
-  </div>
-
-  <div class="review">
-   <div class="stars">★★★★★</div>
-   <h3>nail.7732169</h3>
-   <p>Ahsen wahd wlah hta ti9a a drari</p>
-  </div>
-
-  <div class="review admin-review">
-   <div class="stars">★★★★★</div>
-   <h3>TAOUFYQ SHOP</h3>
-   <p>Ti9a katbda b lkalma o katbqa b lfi3l. Chokran 3la ti9a dyalkom!</p>
-  </div>
-
- </div>
+<div class="reviews" id="reviewList">
+<div class="review"><div class="stars">★★★★★</div><h3>rezix.cs</h3><p>Ahsen ta3amol 3end khouya taoufyq</p></div>
+<div class="review"><div class="stars">★★★★★</div><h3>hamza988604</h3><p>ti9a</p></div>
+<div class="review"><div class="stars">★★★★★</div><h3>owl_nene</h3><p>ti9a</p></div>
+<div class="review"><div class="stars">★★★★★</div><h3>_chnowa9e3</h3><p>3ala hasabi naddddi</p></div>
+<div class="review"><div class="stars">★★★★★</div><h3>vnx_amir_</h3><p>ti9a o misda9iya</p></div>
+<div class="review"><div class="stars">★★★★★</div><h3>stoneswort</h3><p>ti9aa wlah 3mrni nbedlo</p></div>
+<div class="review"><div class="stars">★★★★★</div><h3>nail.7732169</h3><p>ahsen wahd wlah hta ti9a a drari</p></div>
+<div class="review"><div class="stars">★★★★★</div><h3>TAOUFYQ SHOP</h3><p>Ti9a katbda b lkalma o katbqa b lfi3l ❤️</p></div>
+</div>
 </section>
 
-<section class="section">
- <div class="section-title">
-  <h2>WHY CHOOSE <span>US?</span></h2>
- </div>
-
- <div class="trust">
-
-  <div class="trust-card">
-   <div class="emoji">🤝</div>
-   <h3>TI9A</h3>
-   <p>Trust and good communication.</p>
-  </div>
-
-  <div class="trust-card">
-   <div class="emoji">💰</div>
-   <h3>TAMAN WAD7</h3>
-   <p>Clear prices before any payment.</p>
-  </div>
-
-  <div class="trust-card">
-   <div class="emoji">⚡</div>
-   <h3>SOR3A</h3>
-   <p>Quick replies on WhatsApp and Instagram.</p>
-  </div>
-
- </div>
+<section class="container">
+<div class="heading"><h2>علاش <span>تختارنا؟</span></h2></div>
+<div class="why">
+<div><div class="emoji">🤝</div><h3>الثقة</h3><p>المصداقية فالتعامل هي الأساس.</p></div>
+<div><div class="emoji">💰</div><h3>الثمن واضح</h3><p>كتعرف الثمن قبل ما تأكد الطلب.</p></div>
+<div><div class="emoji">⚡</div><h3>السرعة</h3><p>كنجاوبوك بسرعة فالواتساب ولا إنستغرام.</p></div>
+</div>
 </section>
 
-<section class="section" id="contact">
- <div class="contact">
-  <h2>LET'S <span style="color:#38bdf8">TALK!</span></h2>
-  <p>Choose your preferred way to contact TAOUFYQ SHOP.</p>
-
-  <div class="hero-buttons">
-   <a class="btn primary" target="_blank"
-    href="https://wa.me/212706778816">
-    WHATSAPP ↗
-   </a>
-
-   <a class="btn secondary" target="_blank"
-    href="https://www.instagram.com/taoufyq.shop/">
-    INSTAGRAM ↗
-   </a>
-  </div>
- </div>
+<section class="container" id="contact">
+<div class="contact">
+<h2>بغيتي تسولنا؟</h2>
+<p>تواصل معانا مباشرة عبر واتساب أو إنستغرام</p>
+<a class="btn primary" href="https://wa.me/212706778816" target="_blank">WhatsApp ↗</a>
+<a class="btn secondary" href="https://www.instagram.com/taoufyq.shop/" target="_blank">Instagram ↗</a>
+</div>
 </section>
-
-</main>
 
 <footer>
- <p><strong>TAOUFYQ SHOP</strong> © 2026</p>
- <p style="margin-top:8px">ROBLOX COMMUNITY STORE</p>
- <p style="margin-top:10px;font-size:12px">
-  Unofficial independent shop. Not affiliated with Roblox Corporation.
- </p>
+<strong>TAOUFYQ SHOP</strong>
+<p>جميع الحقوق محفوظة © 2026</p>
+<p style="font-size:12px;margin-top:10px">متجر مستقل غير تابع لشركة Roblox Corporation.</p>
 </footer>
 
 <script>
-
-const prices = {
- "80 ROBUX":18,
- "160 ROBUX":35,
- "200 ROBUX":45,
- "500 ROBUX":70,
- "1000 ROBUX":130,
- "2000 ROBUX":250,
- "5250 ROBUX":590,
- "11K ROBUX":1330
+const prices={
+"80 Robux":18,
+"160 Robux":35,
+"200 Robux":45,
+"500 Robux":70,
+"1000 Robux":130,
+"2000 Robux":250,
+"5250 Robux":590,
+"11K Robux":1330
 };
 
-const category = document.getElementById("category");
-const item = document.getElementById("item");
-const price = document.getElementById("price");
+const category=document.getElementById("category");
+const item=document.getElementById("item");
+const price=document.getElementById("price");
 
-let selectedPrice = 0;
-
-const options = {
- "Robux":Object.keys(prices),
- "Brainrot Items":["Brainrot Item - à préciser"],
- "Game Passes":["Game Pass - à préciser"],
- "Upgrades":["Upgrade - à préciser"],
- "MM2":["MM2 Item - à préciser"]
-};
-
-function chooseCategory(name,element) {
- category.value=name;
- document.querySelectorAll(".product").forEach(p=>{
-  p.classList.remove("selected");
- });
- element.classList.add("selected");
- updateOrder();
- document.getElementById("order").scrollIntoView({behavior:"smooth"});
+function setCategory(name,element){
+category.value=name;
+document.querySelectorAll(".cat").forEach(c=>c.classList.remove("active"));
+element.classList.add("active");
+updateItems();
+document.getElementById("shop").scrollIntoView({behavior:"smooth"});
 }
 
-function updateOrder() {
- const selected=category.value;
- item.innerHTML='<option value="">Choose an item</option>';
- selectedPrice=0;
- price.textContent="-- DH";
+function updateItems(){
+item.innerHTML='<option value="">اختار شنو بغيتي</option>';
+price.textContent="-- DH";
 
- if(!selected || !options[selected]) return;
-
- options[selected].forEach(name=>{
-  const option=document.createElement("option");
-  option.value=name;
-  option.textContent=name;
-  item.appendChild(option);
- });
-}
-
-item.addEventListener("change",()=>{
- const selected=item.value;
-
- if(prices[selected]) {
-  selectedPrice=prices[selected];
-  price.textContent=selectedPrice+" DH";
- } else {
-  selectedPrice=0;
-  price.textContent="À CONFIRMER";
- }
+if(category.value==="Robux"){
+Object.keys(prices).forEach(x=>{
+let o=document.createElement("option");
+o.value=x;o.textContent=x;
+item.appendChild(o);
 });
-
-function sendOrder() {
- const selected=category.value;
- const selectedItem=item.value;
-
- if(!selected || !selectedItem) {
-  alert("Please choose a category and an item first!");
-  return;
- }
-
- const amount=selectedPrice ? selectedPrice+" DH" : "Price to confirm";
-
- const message=
- "Salam TAOUFYQ SHOP!\n\n"+
- "Bghit nstfsr 3la had talab:\n"+
- "Category: "+selected+"\n"+
- "Choice: "+selectedItem+"\n"+
- "Price: "+amount+"\n\n"+
- "3afak tواصل m3aya bach nkemlo.";
-
- const whatsapp="https://wa.me/212706778816?text="+encodeURIComponent(message);
-
- window.open(whatsapp,"_blank");
+}else if(category.value){
+let o=document.createElement("option");
+o.value=category.value;
+o.textContent="بغيت نشوف الاختيارات المتوفرة";
+item.appendChild(o);
+}
 }
 
+function updatePrice(){
+let choice=item.value;
+if(prices[choice]){
+price.textContent=prices[choice]+" DH";
+}else if(choice){
+price.textContent="تأكيد الثمن";
+}else{
+price.textContent="-- DH";
+}
+}
+
+function confirmOrder(){
+if(!category.value||!item.value){
+alert("عافاك اختار القسم والطلب ديالك اللول!");
+return;
+}
+
+let amount=prices[item.value] ? prices[item.value]+" DH":"خاصنا نأكدوا ليك الثمن";
+
+let message=
+"سلام TAOUFYQ SHOP 👋\n\n"+
+"بغيت نطلب من عندكم:\n"+
+"📦 القسم: "+category.value+"\n"+
+"🎮 الاختيار: "+item.value+"\n"+
+"💰 الثمن: "+amount+"\n\n"+
+"عافاكم تواصلوا معايا باش نكمل الطلب ديالي.";
+
+window.open("https://wa.me/212706778816?text="+encodeURIComponent(message),"_blank");
+}
 </script>
 
 </body>
